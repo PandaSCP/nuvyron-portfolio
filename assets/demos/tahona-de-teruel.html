@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8C3B1E">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tahona de Teruel · Colmenar Viejo — Vista previa Nuvyron</title>
+  <style>
+    :root {
+      --cream: #f6efe4;
+      --paper: #fbf6ee;
+      --tan: #e8d3b8;
+      --terracotta: #b5522a;
+      --terracotta-deep: #8c3b1e;
+      --espresso: #2c1b12;
+      --brown: #5c4033;
+      --ink: #2c1b12;
+      --muted: #6b5346;
+      --line: rgba(44, 27, 18, 0.12);
+      --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #3a2418; color: var(--ink); }
+    body {
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--espresso);
+      color: #f3e6d4;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 8px 14px;
+    }
+    .shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 90% 40% at 50% 0%, rgba(181, 82, 42, 0.10), transparent 55%),
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(44, 27, 18, 0.015) 2px, rgba(44, 27, 18, 0.015) 3px),
+        var(--cream);
+      padding-bottom: 36px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+    }
+    @media (min-width: 640px) {
+      body { padding: 32px 16px 48px; }
+      .banner { max-width: 430px; margin: 0 auto; }
+      .shell { min-height: auto; border-radius: 0 0 20px 20px; overflow: hidden; }
+    }
+    .awning {
+      height: 14px;
+      background: repeating-linear-gradient(90deg, var(--terracotta-deep) 0 18px, #f3e6d4 18px 36px);
+    }
+    header.hero { padding: 28px 22px 18px; text-align: center; }
+    .flour {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(34px, 10vw, 44px);
+      line-height: 1.02;
+      color: var(--espresso);
+    }
+    h1 em { display: block; font-style: italic; font-weight: 400; color: var(--terracotta-deep); font-size: 0.78em; }
+    .place { margin-top: 10px; color: var(--muted); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 7px 13px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--brown);
+    }
+    .rating b { color: var(--espresso); }
+    .stars { color: var(--terracotta); letter-spacing: 1px; font-size: 12px; }
+    .navidad {
+      margin: 20px 22px 0;
+      background: linear-gradient(135deg, #8c3b1e, #b5522a);
+      color: #fbf6ee;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .navidad strong { display: block; font-family: var(--serif); font-size: 18px; font-weight: 500; }
+    .navidad span { display: block; font-size: 13px; opacity: 0.9; margin-top: 2px; }
+    .cta {
+      display: block;
+      margin: 16px 22px 0;
+      text-align: center;
+      text-decoration: none;
+      background: var(--espresso);
+      color: #fbf6ee;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      padding: 16px 20px;
+      border-radius: 999px;
+    }
+    .cta:active { transform: translateY(1px); }
+    section { padding: 26px 22px 4px; }
+    h2 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+    .hint { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 12px 12px;
+      min-height: 108px;
+    }
+    .card .tag {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+    .card h3 { font-family: var(--serif); font-size: 16px; font-weight: 500; line-height: 1.25; }
+    .card p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .form-box {
+      margin: 8px 22px 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 16px 16px;
+    }
+    .demo-flag {
+      display: inline-block;
+      background: #f3e0c8;
+      color: var(--terracotta-deep);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      padding: 5px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    fieldset { border: 0; }
+    legend, label { display: block; font-size: 13px; font-weight: 600; color: var(--espresso); margin-bottom: 8px; }
+    .pick { display: grid; gap: 8px; margin-bottom: 16px; }
+    .pick .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-weight: 500;
+      font-size: 14px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 10px;
+    }
+    .pick .opt label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-weight: 500;
+      flex: 1;
+      cursor: pointer;
+    }
+    .pick .opt.is-on {
+      border-color: var(--terracotta);
+      background: #f8e9d8;
+    }
+    .pick input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--terracotta-deep); flex-shrink: 0; }
+    .qty {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .qty button {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 50%;
+      color: var(--espresso);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .qty span { min-width: 1.2em; text-align: center; font-variant-numeric: tabular-nums; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    input[type="text"], input[type="date"], select, textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      color: var(--espresso);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    textarea { min-height: 72px; resize: vertical; margin-bottom: 12px; }
+    .warn { font-size: 12.5px; color: var(--terracotta-deep); margin: -6px 0 12px; display: none; }
+    .preview {
+      background: #fff;
+      border: 1px dashed rgba(181, 82, 42, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      color: var(--espresso);
+      line-height: 1.45;
+    }
+    .preview-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin: 4px 0 8px;
+    }
+    .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+    .tabs button {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--brown);
+      border-radius: 999px;
+      padding: 8px 8px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tabs button.on { background: var(--espresso); color: #fbf6ee; border-color: var(--espresso); }
+    .addr { font-family: var(--serif); font-size: 20px; line-height: 1.3; margin: 4px 0 10px; }
+    .maps {
+      display: inline-block;
+      color: var(--terracotta-deep);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(140, 59, 30, 0.4);
+      font-size: 14px;
+    }
+    .hours-note { margin-top: 12px; color: var(--muted); font-size: 13px; }
+    footer.fine {
+      padding: 28px 22px 8px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cta:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">Vista previa de muestra · Propuesta Nuvyron Automation (no es una web oficial)</div>
+  <div class="shell">
+    <div class="awning" aria-hidden="true"></div>
+    <header class="hero">
+      <p class="flour">Panadería artesanal</p>
+      <h1>Tahona <em>de Teruel</em></h1>
+      <p class="place">Colmenar Viejo · Madrid Norte</p>
+      <div class="rating" title="Valoración en Google, consultada el 3 de diciembre de 2026">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span><b>4,7 ★</b> · 144 reseñas</span>
+      </div>
+    </header>
+
+    <div class="navidad">
+      <strong>Encargos de Navidad</strong>
+      <span>Roscón y pan artesanal — encarga y recoge, sin colas ni llamadas de más.</span>
+    </div>
+
+    <a class="cta" href="#encargo">Hacer encargo para recoger</a>
+
+    <section>
+      <h2>Especialidades de muestra</h2>
+      <p class="hint">Ejemplos orientativos — se adapta a vuestro catálogo real</p>
+      <div class="cards">
+        <article class="card">
+          <p class="tag">ejemplo orientativo</p>
+          <h3>Hogaza artesanal</h3>
+          <p>Pan de pueblo para la mesa.</p>
+        </article>
+        <article class="card">
+          <p class="tag">ejemplo orientativo</p>
+          <h3>Barra de siempre</h3>
+          <p>El pan del desayuno y la compra diaria.</p>
+        </article>
+        <article class="card">
+          <p class="tag">Navidad · ejemplo</p>
+          <h3>Roscón de Reyes</h3>
+          <p>Para encargar con antelación en estas fechas.</p>
+        </article>
+        <article class="card">
+          <p class="tag">ejemplo orientativo</p>
+          <h3>Bollería del día</h3>
+          <p>Napolitanas, ensaimadas y horneados de mañana.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="encargo" style="padding-bottom:0">
+      <h2>Formulario de encargo previo (demo)</h2>
+      <p class="hint">El cliente elige producto, día y hora; vosotros recibís el resumen por WhatsApp o correo. En la web final se usa vuestro número o email reales.</p>
+    </section>
+
+    <div class="form-box">
+      <span class="demo-flag">Demostración interactiva — no envía datos reales</span>
+      <form id="pedido" action="#" onsubmit="return false;">
+        <fieldset>
+          <legend>1. Elige lo que quieres encargar</legend>
+          <div class="pick" id="productos">
+            <div class="opt">
+              <label>
+                <input type="checkbox" name="item" value="Hogaza artesanal" data-qty="q0">
+                <span>Hogaza artesanal</span>
+              </label>
+              <span class="qty">
+                <button type="button" data-step="q0" data-dir="-1" aria-label="Quitar uno">−</button>
+                <span id="q0">1</span>
+                <button type="button" data-step="q0" data-dir="1" aria-label="Añadir uno">+</button>
+              </span>
+            </div>
+            <div class="opt">
+              <label>
+                <input type="checkbox" name="item" value="Barra de siempre" data-qty="q1">
+                <span>Barra de siempre</span>
+              </label>
+              <span class="qty">
+                <button type="button" data-step="q1" data-dir="-1" aria-label="Quitar uno">−</button>
+                <span id="q1">1</span>
+                <button type="button" data-step="q1" data-dir="1" aria-label="Añadir uno">+</button>
+              </span>
+            </div>
+            <div class="opt">
+              <label>
+                <input type="checkbox" name="item" value="Roscón de Reyes" data-qty="q2">
+                <span>Roscón de Reyes</span>
+              </label>
+              <span class="qty">
+                <button type="button" data-step="q2" data-dir="-1" aria-label="Quitar uno">−</button>
+                <span id="q2">1</span>
+                <button type="button" data-step="q2" data-dir="1" aria-label="Añadir uno">+</button>
+              </span>
+            </div>
+            <div class="opt">
+              <label>
+                <input type="checkbox" name="item" value="Bollería del día" data-qty="q3">
+                <span>Bollería del día</span>
+              </label>
+              <span class="qty">
+                <button type="button" data-step="q3" data-dir="-1" aria-label="Quitar uno">−</button>
+                <span id="q3">1</span>
+                <button type="button" data-step="q3" data-dir="1" aria-label="Añadir uno">+</button>
+              </span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <div>
+            <label for="fecha">2. Día de recogida</label>
+            <input type="date" id="fecha" required>
+          </div>
+          <div>
+            <label for="hora">3. Hora</label>
+            <select id="hora">
+              <option value="07:00">07:00</option>
+              <option value="07:30">07:30</option>
+              <option value="08:00">08:00</option>
+              <option value="08:30">08:30</option>
+              <option value="09:00">09:00</option>
+              <option value="09:30">09:30</option>
+              <option value="10:00" selected>10:00</option>
+              <option value="10:30">10:30</option>
+              <option value="11:00">11:00</option>
+              <option value="11:30">11:30</option>
+              <option value="12:00">12:00</option>
+              <option value="12:30">12:30</option>
+              <option value="13:00">13:00</option>
+              <option value="13:30">13:30</option>
+            </select>
+          </div>
+        </div>
+        <p class="warn" id="lunes">El horario publicado en Google es de martes a domingo, 7:00–14:00. Elige otro día para la demo.</p>
+
+        <label for="nombre">Tu nombre (opcional)</label>
+        <input type="text" id="nombre" placeholder="Ejemplo: Marta" autocomplete="name" style="margin-bottom:14px">
+
+        <label for="notas">Notas para la tahona (opcional)</label>
+        <textarea id="notas" placeholder="Ejemplo: el roscón, sin relleno, para el sábado."></textarea>
+
+        <p class="preview-label">Resumen que recibiría la tahona</p>
+        <div class="tabs" role="tablist">
+          <button type="button" id="tab-wa" class="on">Vista previa WhatsApp</button>
+          <button type="button" id="tab-mail">Vista previa email</button>
+        </div>
+        <div class="preview" id="preview" role="status"></div>
+      </form>
+    </div>
+
+    <section>
+      <h2>Dónde estamos</h2>
+      <p class="addr">Calle de los Frailes, 27<br>28770 Colmenar Viejo, Madrid</p>
+      <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Panader%C3%ADa+Tahona+de+Teruel%2C+Calle+de+los+Frailes+27%2C+28770+Colmenar+Viejo" target="_blank" rel="noopener noreferrer">Ver en Google Maps · ¿Cómo llegar?</a>
+      <p class="hours-note">Horario publicado en Google (diciembre de 2026): martes a domingo, 7:00–14:00. Se confirma con vuestro horario real. No hay teléfono verificado en esta muestra, para no inventar datos.</p>
+    </section>
+
+    <footer class="fine">
+      Vista previa de muestra · Propuesta Nuvyron Automation<br>
+      No es una web oficial de Tahona de Teruel. Los productos son ejemplos orientativos y el formulario no envía nada.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+      var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      var fecha = document.getElementById("fecha");
+      var hora = document.getElementById("hora");
+      var nombre = document.getElementById("nombre");
+      var notas = document.getElementById("notas");
+      var preview = document.getElementById("preview");
+      var lunes = document.getElementById("lunes");
+      var mode = "wa";
+
+      function nearestOpenDate() {
+        var d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + 1);
+        for (var i = 0; i < 8; i++) {
+          if (d.getDay() !== 1) break;
+          d.setDate(d.getDate() + 1);
+        }
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+      fecha.value = nearestOpenDate();
+      fecha.min = new Date().toISOString().slice(0, 10);
+
+      function parseDate(v) {
+        if (!v) return null;
+        var p = v.split("-");
+        return new Date(+p[0], +p[1] - 1, +p[2]);
+      }
+      function fmtDate(d) {
+        return dias[d.getDay()] + " " + d.getDate() + " de " + meses[d.getMonth()] + " de " + d.getFullYear();
+      }
+      function items() {
+        var out = [];
+        var boxes = document.querySelectorAll('input[name="item"]');
+        for (var i = 0; i < boxes.length; i++) {
+          if (boxes[i].checked) {
+            var qid = boxes[i].getAttribute("data-qty");
+            var q = parseInt(document.getElementById(qid).textContent, 10) || 1;
+            out.push(q + " × " + boxes[i].value);
+          }
+        }
+        return out;
+      }
+      function syncOn() {
+        var boxes = document.querySelectorAll('input[name="item"]');
+        for (var i = 0; i < boxes.length; i++) {
+          var opt = boxes[i].closest(".opt");
+          if (opt) opt.classList.toggle("is-on", boxes[i].checked);
+        }
+      }
+      function build() {
+        syncOn();
+        var d = parseDate(fecha.value);
+        var isMon = d && d.getDay() === 1;
+        lunes.style.display = isMon ? "block" : "none";
+        var who = (nombre.value || "").trim() || "un cliente";
+        var list = items();
+        var when = d ? fmtDate(d) : "(elige un día)";
+        var lines;
+        if (mode === "wa") {
+          lines = "Hola, soy " + who + ".\nQuisiera encargar para recoger en Tahona de Teruel (C. de los Frailes, 27, Colmenar Viejo):\n";
+          lines += list.length ? "\n• " + list.join("\n• ") : "\n(Aún no hay productos seleccionados — pulsa uno arriba.)";
+          lines += "\n\nDía: " + when + "\nHora: " + hora.value;
+          if ((notas.value || "").trim()) lines += "\n\nNotas: " + notas.value.trim();
+          if (isMon) lines += "\n\n(Ojo: el horario publicado es de martes a domingo.)";
+          lines += "\n\n— Demostración interactiva: no se ha enviado nada.";
+        } else {
+          lines = "Asunto: Encargo para recoger — Tahona de Teruel\n\n";
+          lines += "De: " + who + "\nPara: Tahona de Teruel\n\n";
+          lines += "Encargo de muestra para recoger en Calle de los Frailes, 27, 28770 Colmenar Viejo.\n";
+          lines += list.length ? "\n" + list.join("\n") : "\n(Aún no hay productos seleccionados.)";
+          lines += "\n\nRecogida: " + when + " a las " + hora.value + ".";
+          if ((notas.value || "").trim()) lines += "\nNotas: " + notas.value.trim();
+          if (isMon) lines += "\n\n(Ojo: el horario publicado es de martes a domingo.)";
+          lines += "\n\n— Demostración interactiva: no se ha enviado ningún correo.";
+        }
+        preview.textContent = lines;
+      }
+
+      document.getElementById("productos").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-step]");
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var id = btn.getAttribute("data-step");
+        var el = document.getElementById(id);
+        var n = parseInt(el.textContent, 10) || 1;
+        n += parseInt(btn.getAttribute("data-dir"), 10);
+        if (n < 1) n = 1;
+        if (n > 20) n = 20;
+        el.textContent = n;
+        var opt = btn.closest(".opt");
+        var box = opt.querySelector('input[type="checkbox"]');
+        box.checked = true;
+        opt.classList.add("is-on");
+        build();
+      });
+      document.getElementById("pedido").addEventListener("input", build);
+      document.getElementById("pedido").addEventListener("change", build);
+      document.getElementById("tab-wa").addEventListener("click", function () {
+        mode = "wa";
+        this.classList.add("on");
+        document.getElementById("tab-mail").classList.remove("on");
+        build();
+      });
+      document.getElementById("tab-mail").addEventListener("click", function () {
+        mode = "mail";
+        this.classList.add("on");
+        document.getElementById("tab-wa").classList.remove("on");
+        build();
+      });
+      var first = document.querySelector('input[name="item"]');
+      if (first) first.checked = true;
+      build();
+    })();
+  </script>
+</body>
+</html>

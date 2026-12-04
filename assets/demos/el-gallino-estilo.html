@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="robots" content="noindex, nofollow">
+  <title>El Gallino Estilo · Alcobendas — Vista previa Nuvyron</title>
+  <style>
+    :root {
+      --bg: #0b0a09;
+      --bg-elev: #141311;
+      --ink: #f6f1e6;
+      --muted: #a39a8a;
+      --gold: #c6a04a;
+      --gold-soft: #e8d7a5;
+      --gold-dim: #8a6d2e;
+      --line: rgba(198, 160, 74, 0.28);
+      --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", "Times New Roman", Times, serif;
+      --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #050505; color: var(--ink); }
+    body {
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #1a1712;
+      color: var(--gold-soft);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(198, 160, 74, 0.09), transparent 55%),
+        linear-gradient(180deg, #0e0d0b 0%, var(--bg) 30%);
+      color: var(--ink);
+      padding-bottom: 108px;
+      box-shadow: 0 0 0 1px #000, 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+    @media (min-width: 640px) {
+      body { padding: 32px 16px 48px; }
+      .banner { max-width: 430px; margin: 0 auto; }
+      .shell { min-height: auto; border-radius: 0 0 20px 20px; overflow: hidden; }
+    }
+    header.hero { padding: 36px 24px 28px; text-align: center; }
+    .mono {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 22px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 0 5px rgba(198, 160, 74, 0.08);
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(40px, 12vw, 52px);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+    h1 span { display: block; font-style: italic; font-weight: 400; color: var(--gold-soft); }
+    .place {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--gold-soft);
+      font-size: 13px;
+    }
+    .rating b { font-weight: 600; color: var(--ink); }
+    .stars { color: var(--gold); letter-spacing: 1px; font-size: 12px; }
+    .cta {
+      display: block;
+      margin: 28px 24px 0;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(180deg, #d4b15c, #b08932);
+      color: #1a1408;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      padding: 16px 20px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(198, 160, 74, 0.22);
+    }
+    .cta:active { transform: translateY(1px); }
+    .cta small { display: block; font-weight: 500; font-size: 11px; letter-spacing: 0.02em; opacity: 0.8; margin-top: 3px; }
+    section { padding: 28px 24px 8px; }
+    .rule { height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); margin: 8px 24px; }
+    h2 {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+    .services { list-style: none; border-top: 1px solid var(--line); }
+    .services li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--serif);
+      font-size: 18px;
+    }
+    .services li em {
+      font-style: normal;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      white-space: nowrap;
+    }
+    .addr {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.3;
+      margin: 4px 0 12px;
+    }
+    .maps {
+      display: inline-block;
+      color: var(--gold-soft);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold-dim);
+      font-size: 14px;
+      padding-bottom: 1px;
+    }
+    .hours-note { margin-top: 14px; color: var(--muted); font-size: 13px; }
+    footer.fine {
+      padding: 28px 24px 16px;
+      color: #6e675c;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .actions {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: #2a2418;
+      border-top: 1px solid var(--line);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 15;
+    }
+    .actions button, .actions a {
+      appearance: none;
+      border: 0;
+      background: #141311;
+      color: var(--gold-soft);
+      text-decoration: none;
+      text-align: center;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 6px;
+      cursor: pointer;
+    }
+    .actions .ico { display: block; font-size: 16px; margin-bottom: 3px; color: var(--gold); }
+    .toast {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 398px;
+      background: #1c1914;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      z-index: 25;
+      box-shadow: 0 12px 32px rgba(0,0,0,.45);
+    }
+    .toast.show { display: block; }
+    @media (prefers-reduced-motion: reduce) {
+      .cta:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">Vista previa de muestra · Propuesta Nuvyron Automation (no es una web oficial)</div>
+  <div class="shell">
+    <header class="hero">
+      <div class="mono" aria-hidden="true">GE</div>
+      <p class="eyebrow">Barber Shop</p>
+      <h1>El Gallino <span>Estilo</span></h1>
+      <p class="place">Alcobendas · Madrid Norte</p>
+      <div class="rating" title="Valoración en Google, consultada el 3 de diciembre de 2026">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span><b>5,0 ★</b> · 98 reseñas</span>
+      </div>
+    </header>
+
+    <a class="cta" href="https://booksy.com/es-es/191985_er-gallino-ertilo_peluqueria_52925_alcobendas" target="_blank" rel="noopener noreferrer">
+      Reservar cita en Booksy
+      <small>Abre vuestra ficha real de reserva</small>
+    </a>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <section>
+      <h2>Servicios orientativos</h2>
+      <p class="hint">Ejemplos orientativos — se actualiza con vuestras tarifas reales</p>
+      <ul class="services">
+        <li>Corte clásico <em>ejemplo orientativo</em></li>
+        <li>Degradado / fade <em>ejemplo orientativo</em></li>
+        <li>Arreglo de barba <em>ejemplo orientativo</em></li>
+        <li>Corte + barba <em>ejemplo orientativo</em></li>
+        <li>Afeitado a navaja <em>ejemplo orientativo</em></li>
+        <li>Perfilado / lining <em>ejemplo orientativo</em></li>
+      </ul>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <section>
+      <h2>Horario y ubicación</h2>
+      <p class="addr">Travesía de Huesca, 2<br>28100 Alcobendas, Madrid</p>
+      <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=El+Gallino+Estilo+Barber+Shop%2C+Traves%C3%ADa+de+Huesca+2%2C+28100+Alcobendas" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+      <p class="hours-note">Abierto los 7 días de la semana (dato publicado en Google, diciembre de 2026). El horario exacto se actualiza con vuestros datos reales.</p>
+    </section>
+
+    <footer class="fine">
+      Vista previa de muestra · Propuesta Nuvyron Automation<br>
+      No es una web oficial de El Gallino Estilo. No se han inventado tarifas ni un número de teléfono.
+    </footer>
+  </div>
+
+  <nav class="actions" aria-label="Acciones rápidas">
+    <button type="button" id="btn-llamar"><span class="ico" aria-hidden="true">☎</span>Llamar</button>
+    <button type="button" id="btn-wa"><span class="ico" aria-hidden="true">◈</span>WhatsApp</button>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Gallino+Estilo+Barber+Shop%2C+Traves%C3%ADa+de+Huesca+2%2C+28100+Alcobendas" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">⌖</span>¿Cómo llegar?</a>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById("toast");
+      var timer;
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("show"); }, 5200);
+      }
+      var note = "En la web final, este botón usará vuestro número real. En esta vista previa no hay teléfono verificado, para no inventar datos.";
+      document.getElementById("btn-llamar").addEventListener("click", function () { show("Llamar — " + note); });
+      document.getElementById("btn-wa").addEventListener("click", function () { show("WhatsApp — " + note); });
+    })();
+  </script>
+</body>
+</html>

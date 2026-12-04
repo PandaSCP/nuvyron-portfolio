@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1f3a">
+  <meta name="description" content="Portfolio of Gabriel Navarro, Nuvyron Automation — business automation and integrations. Alcobendas, Madrid. Independent demos and internal work, presented without invented clients or results.">
+  <title>Gabriel Navarro · Nuvyron Automation</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url("assets/fonts/inter-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBM Plex Serif";
+      src: url("assets/fonts/ibm-plex-serif-regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBM Plex Serif";
+      src: url("assets/fonts/ibm-plex-serif-italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBM Plex Serif";
+      src: url("assets/fonts/ibm-plex-serif-medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBM Plex Serif";
+      src: url("assets/fonts/ibm-plex-serif-semibold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #0f1f3a;
+      --navy-deep: #0b1730;
+      --ink: #1d2433;
+      --muted: #5b6576;
+      --line: #e6e1d8;
+      --cream: #f6f3ee;
+      --paper: #fffcf8;
+      --gold: #c9a45c;
+      --gold-deep: #9a7430;
+      --gold-soft: #e8d3a6;
+      --gold-bg: #efe7da;
+      --shadow: 0 16px 40px rgba(15, 31, 58, 0.08);
+      --sans: Inter, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+      --serif: "IBM Plex Serif", Palatino, "Palatino Linotype", Georgia, serif;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    body {
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, video { max-width: 100%; height: auto; display: block; }
+    a { color: var(--navy); }
+    a:hover { color: var(--gold-deep); }
+
+    html[lang="en"] .lang-es { display: none !important; }
+    html[lang="es"] .lang-en { display: none !important; }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--navy);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      z-index: 100;
+    }
+    .skip:focus { top: 12px; }
+
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 238, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+      min-width: 0;
+    }
+    .mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      flex: 0 0 auto;
+      box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.45);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-weight: 600; font-size: 14px; letter-spacing: 0.01em; }
+    .brand-tag { font-size: 11px; color: var(--muted); letter-spacing: 0.02em; }
+
+    nav.primary { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; justify-content: flex-end; }
+    nav.primary a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    nav.primary a:hover { color: var(--gold-deep); }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-left: 8px;
+      background: var(--paper);
+    }
+    .lang-toggle button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 600 11px/1 var(--sans);
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .lang-toggle button[aria-pressed="true"] {
+      background: var(--navy);
+      color: #fff;
+    }
+    .lang-toggle button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(40px, 7vw, 72px);
+      line-height: 1.05;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .hero .lede {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(20px, 2.4vw, 26px);
+      color: var(--navy);
+      margin: 14px 0 22px;
+    }
+    .hero .profile {
+      max-width: 46rem;
+      color: var(--ink);
+      font-size: 17.5px;
+      line-height: 1.65;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 0;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--navy); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-deep); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--navy); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--navy); }
+
+    section { padding: 28px 0 72px; scroll-margin-top: 84px; }
+    #top { scroll-margin-top: 84px; }
+    .section-head { margin-bottom: 28px; max-width: 46rem; }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(28px, 4vw, 38px);
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); }
+
+    .gold-rule {
+      height: 2px;
+      width: 56px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+      margin: 0 0 18px;
+      border: 0;
+    }
+
+    /* Project */
+    .project {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 28px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .project-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      color: var(--gold-deep);
+      border: 1px solid #e8cf98;
+    }
+    .badge-internal {
+      background: #eef1f6;
+      color: #31415c;
+      border-color: #d5dbe6;
+    }
+    .badge-concept {
+      background: #f3eee6;
+      color: #6a4e16;
+      border-color: #e4d3ae;
+    }
+    .project h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(24px, 3vw, 30px);
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+    .project .desc { max-width: 50rem; margin-bottom: 16px; }
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      margin: 8px 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+    .facts li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--ink);
+      font-size: 15.5px;
+    }
+    .facts li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .note {
+      font-size: 13.5px;
+      color: var(--muted);
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 8px 0 22px;
+    }
+
+    .video-frame {
+      background: #0b1730;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 8px 0 22px;
+      box-shadow: 0 10px 30px rgba(15, 31, 58, 0.18);
+    }
+    .video-frame video { width: 100%; aspect-ratio: 16/9; background: #0b1730; }
+    .caption { font-size: 13px; color: var(--muted); margin: -12px 0 22px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .gallery figure, .shot {
+      margin: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #efeae2;
+      cursor: zoom-in;
+    }
+    .gallery img, .shot img { width: 100%; height: auto; }
+    .gallery figcaption, .shot-cap {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 8px 10px 10px;
+      background: var(--paper);
+    }
+    .gallery.wide { margin-top: 14px; grid-template-columns: 1fr; }
+    .gallery.wide img { width: 100%; height: auto; }
+
+    /* Concept pair */
+    .callout {
+      background: #1a1712;
+      color: #f3e6d4;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(201, 164, 92, 0.28);
+    }
+    .callout strong { color: var(--gold-soft); font-weight: 650; }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .mock-card h4 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--navy);
+      margin: 14px 0 6px;
+    }
+    .mock-card p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+    .mock-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .mock-card .btn { margin-top: auto; align-self: flex-start; }
+    .phone {
+      background: var(--navy-deep);
+      border-radius: 28px;
+      padding: 10px 10px 14px;
+      box-shadow: 0 18px 40px rgba(15, 31, 58, 0.22);
+      aspect-ratio: 9 / 18.6;
+      overflow: hidden;
+    }
+    .phone .notch {
+      width: 72px;
+      height: 6px;
+      border-radius: 999px;
+      background: #2a3a55;
+      margin: 4px auto 8px;
+    }
+    .phone a { display: block; border-radius: 18px; overflow: hidden; height: calc(100% - 18px); }
+    .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+    /* About layout */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .panel h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .panel h4 {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin: 4px 0 10px;
+    }
+    .panel ul { padding-left: 18px; }
+    .panel li { margin: 0 0 7px; }
+    .panel .muted { color: var(--muted); font-size: 14.5px; }
+    .edu-item, .job-item { margin-bottom: 16px; }
+    .edu-item p, .job-item p { margin-top: 2px; }
+    .status {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #fff4dc;
+      color: #7a5410;
+      border: 1px solid #e8cf98;
+      border-radius: 999px;
+      padding: 2px 7px;
+      vertical-align: middle;
+    }
+    .dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; }
+    .dl dt { color: var(--muted); font-size: 14.5px; }
+    .dl dd { font-weight: 550; }
+
+    /* Services */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .svc {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .svc .num {
+      font-family: var(--serif);
+      color: var(--gold-deep);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+    .svc h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 20px;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .svc p { color: var(--ink); font-size: 15px; }
+    .fine { margin-top: 18px; font-size: 13.5px; color: #4a5464; max-width: 50rem; }
+
+    /* Contact */
+    #contact .panel {
+      text-align: left;
+      padding: 32px;
+    }
+    .email-lg {
+      font-family: var(--serif);
+      font-size: clamp(20px, 5.4vw, 30px);
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    .email-lg:hover { color: var(--gold-deep); }
+
+    footer.site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer.site-footer p { margin: 0 0 8px; max-width: 50rem; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 23, 48, 0.92);
+      z-index: 80;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: min(1400px, 100%); max-height: calc(100vh - 80px); border-radius: 8px; }
+    .lightbox button {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (max-width: 860px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      .hero { padding: 40px 0 36px; }
+      .facts, .split, .mock-grid, .svc-grid, .gallery { grid-template-columns: 1fr; }
+      .brand-tag { display: none; }
+      .project { padding: 20px 16px 22px; }
+      nav.primary { gap: 4px 12px; }
+      .dl { grid-template-columns: 110px 1fr; }
+    }
+    @media (max-width: 560px) {
+      nav.primary a { font-size: 13px; }
+      .site-header .inner { min-height: 58px; flex-wrap: wrap; padding: 8px 0; }
+      .actions .btn { width: 100%; }
+      .email-lg { font-size: 18.5px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap inner">
+      <a class="brand" href="#top">
+        <span class="mark" aria-hidden="true">NA</span>
+        <span class="brand-text">
+          <span class="brand-name">Nuvyron Automation</span>
+          <span class="brand-tag lang-en">Business automation and integrations</span>
+          <span class="brand-tag lang-es">Automatización empresarial e integraciones</span>
+        </span>
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <a href="#work" class="lang-en">Work</a>
+        <a href="#work" class="lang-es">Trabajo</a>
+        <a href="#about" class="lang-en">About</a>
+        <a href="#about" class="lang-es">Sobre mí</a>
+        <a href="#services" class="lang-en">Services</a>
+        <a href="#services" class="lang-es">Servicios</a>
+        <a href="#contact" class="lang-en">Contact</a>
+        <a href="#contact" class="lang-es">Contacto</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow">Nuvyron Automation</p>
+        <h1>Gabriel Navarro</h1>
+        <p class="lede lang-en">Business automation and integrations</p>
+        <p class="lede lang-es">Automatización empresarial e integraciones</p>
+        <p class="profile lang-en">IT systems and network administration trainee (completed SMR, currently studying ASIR), with a practical base in Windows and Linux, Ubuntu servers, networking, and Python and SQL fundamentals. Driving force behind Nuvyron Automation, where he builds working prototypes of business automation and API integrations using AI-assisted development.</p>
+        <p class="profile lang-es">Técnico en formación en administración de sistemas informáticos y redes (SMR titulado, cursando ASIR), con base práctica en sistemas Windows y Linux, servidores Ubuntu, redes y fundamentos de Python y SQL. Impulsor de Nuvyron Automation, donde desarrolla prototipos funcionales de automatización empresarial e integraciones con APIs apoyándose en desarrollo asistido por IA.</p>
+        <div class="meta-row">
+          <span class="chip lang-en">Alcobendas, Madrid, Spain</span>
+          <span class="chip lang-es">Alcobendas, Madrid, España</span>
+          <span class="chip lang-en">Remote freelance collaboration</span>
+          <span class="chip lang-es">Colaboración freelance remota</span>
+          <a class="chip" href="mailto:nuvyron.automation@gmail.com">nuvyron.automation@gmail.com</a>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary lang-en" href="#work">View selected work</a>
+          <a class="btn btn-primary lang-es" href="#work">Ver trabajos seleccionados</a>
+          <a class="btn btn-ghost" href="mailto:nuvyron.automation@gmail.com">
+            <span class="lang-en">Email Nuvyron</span>
+            <span class="lang-es">Escribir a Nuvyron</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <hr class="gold-rule">
+          <h2 class="lang-en">Selected work</h2>
+          <h2 class="lang-es">Trabajos seleccionados</h2>
+          <p class="lang-en">Demonstration and internal projects, developed independently. These are not client case studies, and no client names, testimonials or performance metrics are claimed.</p>
+          <p class="lang-es">Proyectos de demostración e internos, desarrollados de forma independiente. No son casos de clientes, y no se reivindican nombres de clientes, testimonios ni métricas de resultados.</p>
+        </div>
+
+        <article class="project">
+          <div class="project-kicker">
+            <span class="badge lang-en">Independent demo</span>
+            <span class="badge lang-es">Demostración independiente</span>
+          </div>
+          <h3 class="lang-en">Nuvyron AI Real Estate Assistant</h3>
+          <h3 class="lang-es">Asistente IA inmobiliario Nuvyron</h3>
+          <p class="desc lang-en">A conversational assistant and real-estate enquiry portal with property search, appointment booking, an admin panel and handover to a human agent. The demo uses a fictional Madrid estate agency with made-up data. The interface is in Spanish.</p>
+          <p class="desc lang-es">Asistente conversacional y portal de consulta inmobiliaria con búsqueda de propiedades, reserva de citas, panel de administración y derivación a un agente humano. La demostración usa una agencia inmobiliaria ficticia de Madrid, con datos inventados. La interfaz está en español.</p>
+          <ul class="facts">
+            <li class="lang-en">Answers only from listing data, shown in a verified-facts card.</li>
+            <li class="lang-es">Responde solo con los datos de la ficha, mostrados en una tarjeta de datos verificados.</li>
+            <li class="lang-en">Dedicated booking page with the team’s free slots; the same agent is never double-booked, even across different properties.</li>
+            <li class="lang-es">Página de reserva con los huecos libres del equipo; un mismo agente nunca tiene dos visitas a la vez, ni siquiera en inmuebles distintos.</li>
+            <li class="lang-en">If a detail is not on file, the assistant says so and offers to involve a person. The bot pauses while the agent replies from the dashboard.</li>
+            <li class="lang-es">Si un dato no consta, lo dice y ofrece implicar a una persona. El bot se pausa mientras el agente responde desde el panel.</li>
+            <li class="lang-en">If an AI model is used, it only writes courtesy phrases, and a validator discards any phrase that adds facts. The system also works in deterministic mode without an AI model.</li>
+            <li class="lang-es">Si se usa un modelo de IA, solo escribe frases de cortesía, y un validador descarta cualquier frase que añada hechos. El sistema también funciona en modo determinista, sin modelo de IA.</li>
+          </ul>
+          <p class="note lang-en">In this demo, the WhatsApp, calendar and CRM integrations are simulated and labelled on screen. The demo discloses that the visitor is talking to an AI.</p>
+          <p class="note lang-es">En esta demostración, las integraciones de WhatsApp, calendario y CRM están simuladas y etiquetadas en pantalla. La demo informa de que el visitante habla con una IA.</p>
+
+          <div class="video-frame">
+            <video controls preload="metadata" poster="assets/images/demo-poster.jpg" width="1280" height="720">
+              <source src="assets/video/NUVYRON_DEMO_60S.mp4" type="video/mp4">
+              <span class="lang-en">Your browser does not play this video. You can download it from the assets folder.</span>
+            </video>
+          </div>
+          <p class="caption lang-en">60-second walkthrough of the independent demo (fictional data).</p>
+          <p class="caption lang-es">Recorrido de 60 segundos de la demostración independiente (datos ficticios).</p>
+
+          <div class="gallery">
+            <figure class="shot" data-full="assets/images/demo-showcase.webp">
+              <img src="assets/images/demo-showcase.webp" alt="Independent demo: property catalogue with fictional Madrid sale and rental listings, labelled as simulated demo mode." width="1400" height="875">
+              <figcaption class="lang-en">Property catalogue — fictional listings, assistant closed until opened.</figcaption>
+              <figcaption class="lang-es">Catálogo de inmuebles — fichas ficticias; el asistente permanece cerrado hasta que se abre.</figcaption>
+            </figure>
+            <figure class="shot" data-full="assets/images/demo-booking.webp">
+              <img src="assets/images/demo-booking.webp" alt="Independent demo: booking page blocking a double-booked agent and offering alternative free slots." width="1400" height="875">
+              <figcaption class="lang-en">Booking page — a conflicting slot is blocked and alternatives are offered.</figcaption>
+              <figcaption class="lang-es">Página de reserva — se bloquea un hueco en conflicto y se proponen alternativas.</figcaption>
+            </figure>
+            <figure class="shot" data-full="assets/images/demo-assistant.webp">
+              <img src="assets/images/demo-assistant.webp" alt="Independent demo: listing-bound assistant answering a known fact from the property file and declining to invent an unknown tax figure." width="1400" height="875">
+              <figcaption class="lang-en">Contextual assistant — answers from the listing file, or says a fact is not recorded.</figcaption>
+              <figcaption class="lang-es">Asistente contextual — responde con la ficha, o indica que un dato no está registrado.</figcaption>
+            </figure>
+            <figure class="shot" data-full="assets/images/demo-dashboard.webp">
+              <img src="assets/images/demo-dashboard.webp" alt="Independent demo: agency dashboard showing human handover, the bot paused, and an agent reply." width="1400" height="875">
+              <figcaption class="lang-en">Agency dashboard — an agent takes over while the bot is paused.</figcaption>
+              <figcaption class="lang-es">Panel de agencia — un agente toma el control y el bot queda en pausa.</figcaption>
+            </figure>
+          </div>
+          <div class="gallery wide">
+            <figure class="shot" data-full="assets/images/demo-mobile.webp">
+              <img src="assets/images/demo-mobile.webp" alt="Independent demo: mobile views of the property catalogue and the booking form." width="1400" height="1493">
+              <figcaption class="lang-en">Mobile layout of the catalogue and booking flow.</figcaption>
+              <figcaption class="lang-es">Vista móvil del catálogo y del flujo de reserva.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-kicker">
+            <span class="badge badge-internal lang-en">Internal system</span>
+            <span class="badge badge-internal lang-es">Sistema interno</span>
+          </div>
+          <h3 class="lang-en">Nuvyron Sales Automation System</h3>
+          <h3 class="lang-es">Sistema interno de automatización comercial Nuvyron</h3>
+          <p class="desc lang-en">An internal system for discovering commercial opportunities, qualifying leads, preparing Gmail drafts, classifying replies and running automated routines. It was built for Nuvyron’s own use and is described here only at that level of detail.</p>
+          <p class="desc lang-es">Sistema interno para el descubrimiento de oportunidades comerciales, la cualificación de leads, la preparación de borradores en Gmail, la clasificación de respuestas y rutinas automatizadas. Está construido para uso propio de Nuvyron y aquí se describe solo a ese nivel de detalle.</p>
+          <p class="note lang-en">No screenshots are shown, so that internal correspondence and prospect data stay private. This is not presented as a client engagement.</p>
+          <p class="note lang-es">No se muestran capturas, para que la correspondencia interna y los datos de posibles clientes permanezcan privados. No se presenta como un encargo de un cliente.</p>
+        </article>
+
+        <article class="project">
+          <div class="project-kicker">
+            <span class="badge badge-concept lang-en">Concept demos — not client work</span>
+            <span class="badge badge-concept lang-es">Demos de concepto — no son trabajos de clientes</span>
+          </div>
+          <h3 class="lang-en">Sample mockups for local businesses</h3>
+          <h3 class="lang-es">Maquetas de muestra para negocios locales</h3>
+          <p class="desc lang-en">Phone-friendly concept previews prepared as samples. They are not official websites, were not commissioned by these businesses, and should not be read as completed client projects.</p>
+          <p class="desc lang-es">Vistas previas de concepto, pensadas para el móvil, preparadas como muestras. No son sitios oficiales, no fueron encargadas por estos negocios y no deben tomarse por proyectos de clientes ya entregados.</p>
+          <p class="callout lang-en"><strong>Important:</strong> These mockups are labelled on the pages themselves as sample previews / Nuvyron proposals, not official sites. Service lists and products are indicative examples. Interactive forms do not send real data.</p>
+          <p class="callout lang-es"><strong>Importante:</strong> Estas maquetas están etiquetadas en las propias páginas como vistas previas de muestra / propuesta Nuvyron, no como sitios oficiales. Las listas de servicios y productos son ejemplos orientativos. Los formularios interactivos no envían datos reales.</p>
+
+          <div class="mock-grid">
+            <div class="mock-card">
+              <div class="phone">
+                <div class="notch" aria-hidden="true"></div>
+                <a href="assets/demos/el-gallino-estilo.html" target="_blank" rel="noopener">
+                  <img src="assets/images/mockup-el-gallino.webp" width="860" height="1800" alt="Concept demo for El Gallino Estilo in Alcobendas: a sample mobile preview with a banner stating it is not an official website.">
+                </a>
+              </div>
+              <h4>El Gallino Estilo</h4>
+              <p class="lang-en">Alcobendas. A sample barbershop preview with indicative services and a path through to an existing booking profile. No prices or phone number were invented for the mockup.</p>
+              <p class="lang-es">Alcobendas. Vista previa de muestra para una barbería, con servicios orientativos y un acceso a un perfil de reserva ya existente. En la maqueta no se inventaron tarifas ni un número de teléfono.</p>
+              <a class="btn btn-ghost" href="assets/demos/el-gallino-estilo.html" target="_blank" rel="noopener">
+                <span class="lang-en">Open the concept demo</span>
+                <span class="lang-es">Abrir la demo de concepto</span>
+              </a>
+            </div>
+            <div class="mock-card">
+              <div class="phone">
+                <div class="notch" aria-hidden="true"></div>
+                <a href="assets/demos/tahona-de-teruel.html" target="_blank" rel="noopener">
+                  <img src="assets/images/mockup-tahona.webp" width="860" height="1920" alt="Concept demo for Tahona de Teruel in Colmenar Viejo: a sample bakery preview with indicative products and a pre-order form, labelled as not an official website.">
+                </a>
+              </div>
+              <h4>Tahona de Teruel</h4>
+              <p class="lang-en">Colmenar Viejo. A sample bakery preview with indicative products and an interactive pre-order form. The form does not send anything; WhatsApp and email summaries are shown as previews only.</p>
+              <p class="lang-es">Colmenar Viejo. Vista previa de muestra para una tahona, con productos orientativos y un formulario de encargo previo interactivo. El formulario no envía nada; los resúmenes de WhatsApp y correo se muestran solo como vista previa.</p>
+              <a class="btn btn-ghost" href="assets/demos/tahona-de-teruel.html" target="_blank" rel="noopener">
+                <span class="lang-en">Open the concept demo</span>
+                <span class="lang-es">Abrir la demo de concepto</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <hr class="gold-rule">
+          <h2 class="lang-en">About</h2>
+          <h2 class="lang-es">Sobre mí</h2>
+        </div>
+
+        <div class="split" style="margin-bottom:18px">
+          <div class="panel">
+            <h3 class="lang-en">Personal technical base</h3>
+            <h3 class="lang-es">Base técnica personal</h3>
+            <ul class="lang-en">
+              <li>Windows and Linux environments</li>
+              <li>Ubuntu server administration</li>
+              <li>Computer hardware and networking</li>
+              <li>VirtualBox and virtualization</li>
+              <li>Cisco Packet Tracer</li>
+              <li>Python programming fundamentals</li>
+              <li>Database and SQL fundamentals</li>
+              <li>Application testing and incident resolution</li>
+            </ul>
+            <ul class="lang-es">
+              <li>Entornos Windows y Linux</li>
+              <li>Administración de servidores Ubuntu</li>
+              <li>Hardware informático y redes</li>
+              <li>VirtualBox y virtualización</li>
+              <li>Cisco Packet Tracer</li>
+              <li>Fundamentos de programación en Python</li>
+              <li>Fundamentos de bases de datos y SQL</li>
+              <li>Pruebas de aplicaciones y resolución de incidencias</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 class="lang-en">AI-assisted development and automation</h3>
+            <h3 class="lang-es">Desarrollo asistido por IA y automatización</h3>
+            <ul class="lang-en">
+              <li>AI-assisted software development</li>
+              <li>Business automation and API integration projects</li>
+            </ul>
+            <ul class="lang-es">
+              <li>Desarrollo de software asistido por IA</li>
+              <li>Proyectos de automatización empresarial e integración de APIs</li>
+            </ul>
+            <p class="muted lang-en" style="margin-top:14px">These are listed separately from the personal technical base. This page does not claim advanced expertise in software engineering or machine learning.</p>
+            <p class="muted lang-es" style="margin-top:14px">Se listan por separado de la base técnica personal. Esta página no reivindica conocimientos avanzados en ingeniería de software ni en aprendizaje automático.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <h3 class="lang-en">Education and further training</h3>
+            <h3 class="lang-es">Formación académica y complementaria</h3>
+            <div class="edu-item">
+              <p><strong class="lang-en">Higher Vocational Degree in Network IT Systems Administration (ASIR)</strong><span class="status lang-en">In progress</span></p>
+              <p><strong class="lang-es">Grado Superior en Administración de Sistemas Informáticos en Red (ASIR)</strong><span class="status lang-es">En curso</span></p>
+              <p class="muted">IES Virgen de la Paz, Alcobendas</p>
+            </div>
+            <div class="edu-item">
+              <p><strong class="lang-en">Intermediate Vocational Degree in Microcomputer Systems and Networks (SMR)</strong><span class="status lang-en">Completed</span></p>
+              <p><strong class="lang-es">Formación Profesional de Grado Medio en Sistemas Microinformáticos y Redes (SMR)</strong><span class="status lang-es">Titulado</span></p>
+            </div>
+            <div class="edu-item">
+              <p><strong>Lathos Academy</strong><span class="status lang-en">In progress</span><span class="status lang-es">En curso</span></p>
+              <p class="muted lang-en">Ongoing training in artificial intelligence, business automation, e-commerce and sales.</p>
+              <p class="muted lang-es">Formación en curso en inteligencia artificial, automatización empresarial, comercio electrónico y ventas.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 class="lang-en">Work and technical experience</h3>
+            <h3 class="lang-es">Experiencia laboral y técnica</h3>
+            <div class="job-item">
+              <p><strong>McDonald’s, Alcobendas</strong></p>
+              <p class="muted lang-en">2025 – present</p>
+              <p class="muted lang-es">2025 – actualidad</p>
+            </div>
+            <div class="job-item">
+              <p><strong class="lang-en">Lifeguard</strong><strong class="lang-es">Socorrista</strong></p>
+              <p class="muted">2024</p>
+            </div>
+            <div class="job-item">
+              <p><strong class="lang-en">Vocational IT training</strong><strong class="lang-es">Formación profesional en informática</strong></p>
+              <p class="muted lang-en">Includes hands-on technical work.</p>
+              <p class="muted lang-es">Incluye trabajo técnico práctico.</p>
+            </div>
+            <h4 class="lang-en">Languages</h4>
+            <h4 class="lang-es">Idiomas</h4>
+            <dl class="dl">
+              <dt class="lang-en">Spanish</dt><dd class="lang-en">Native</dd>
+              <dt class="lang-es">Español</dt><dd class="lang-es">Nativo</dd>
+              <dt class="lang-en">English</dt><dd class="lang-en">Advanced</dd>
+              <dt class="lang-es">Inglés</dt><dd class="lang-es">Avanzado</dd>
+              <dt class="lang-en">Portuguese</dt><dd class="lang-en">Advanced</dd>
+              <dt class="lang-es">Portugués</dt><dd class="lang-es">Avanzado</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <hr class="gold-rule">
+          <h2 class="lang-en">Services</h2>
+          <h2 class="lang-es">Servicios</h2>
+          <p class="lang-en">AI assistants and automations for small businesses that answer from your verified data, book appointments into your calendar and hand the conversation to a person whenever it matters.</p>
+          <p class="lang-es">Asistentes de IA y automatizaciones para pequeñas empresas: responden con tus datos verificados, reservan citas en tu calendario y pasan la conversación a una persona cuando hace falta.</p>
+        </div>
+        <div class="svc-grid">
+          <article class="svc">
+            <p class="num">01</p>
+            <h3 class="lang-en">WhatsApp &amp; web AI enquiry and appointment-booking assistant</h3>
+            <h3 class="lang-es">Asistente IA de WhatsApp y web para consultas y reserva de citas</h3>
+            <p class="lang-en">Answers only from your verified information, offers real free slots from your calendar, books, reschedules or cancels appointments, and hands over to your team. This is what the live demo shows.</p>
+            <p class="lang-es">Responde solo con tu información verificada, ofrece huecos reales de tu calendario, reserva, cambia o cancela citas y deriva a tu equipo. Es lo que ves en la demo en vivo.</p>
+          </article>
+          <article class="svc">
+            <p class="num">02</p>
+            <h3 class="lang-en">AI lead qualification &amp; CRM/calendar workflow (n8n or Make)</h3>
+            <h3 class="lang-es">Cualificación de leads con IA + flujo CRM/Calendar (n8n o Make)</h3>
+            <p class="lang-en">Captures every new lead, extracts the details, scores it, prevents duplicates, logs it in your CRM or sheet and drafts a reply for your approval.</p>
+            <p class="lang-es">Recoge cada lead nuevo, extrae los datos, lo puntúa, evita duplicados, lo registra en tu CRM u hoja y prepara una respuesta para que la apruebes.</p>
+          </article>
+          <article class="svc">
+            <p class="num">03</p>
+            <h3 class="lang-en">Customer-support FAQ bot with human handover and accuracy test</h3>
+            <h3 class="lang-es">Bot de atención al cliente (FAQ) con derivación a persona y test de calidad</h3>
+            <p class="lang-en">Answers from your help content, shows the source, and hands over when it is unsure or the customer is upset. You get an accuracy report before launch.</p>
+            <p class="lang-es">Responde con tu contenido de ayuda, indica la fuente y pasa a una persona si no está seguro o el cliente está molesto. Antes del lanzamiento te entregamos un informe de precisión.</p>
+          </article>
+        </div>
+        <p class="fine lang-en">Fixed-price packages, VAT excluded; terms are agreed per project, fixed-price or hourly. Running costs such as WhatsApp (Meta), AI usage and hosting are billed to the client’s own accounts and are not resold. There are no guaranteed sales or business results. Compliance built into the offer includes AI disclosure (EU AI Act, Art. 50), data minimisation, the official WhatsApp Cloud API only, and a GDPR Art. 28 data-processing agreement.</p>
+        <p class="fine lang-es">Paquetes a precio cerrado, sin IVA; la disponibilidad, el alcance y las condiciones se acuerdan en cada proyecto, a precio cerrado o por horas. Los costes de funcionamiento (WhatsApp de Meta, uso de IA y alojamiento) se facturan en las cuentas del cliente y no se revenden. No hay garantías de ventas ni de resultados. El cumplimiento incluido en la oferta contempla el aviso de IA (Reglamento europeo de IA, art. 50), la minimización de datos, solo la API oficial de WhatsApp Cloud y un encargo de tratamiento conforme al RGPD art. 28.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <hr class="gold-rule">
+          <h2 class="lang-en">Contact</h2>
+          <h2 class="lang-es">Contacto</h2>
+        </div>
+        <div class="panel">
+          <p class="muted lang-en" style="margin-bottom:10px">The only contact detail published here is email.</p>
+          <p class="muted lang-es" style="margin-bottom:10px">El único dato de contacto publicado aquí es el correo electrónico.</p>
+          <a class="email-lg" href="mailto:nuvyron.automation@gmail.com">nuvyron.automation@<wbr>gmail.com</a>
+          <p class="lang-en" style="margin-top:16px;max-width:40rem">Remote freelance collaboration. Availability, scope and terms are agreed per project, fixed-price or hourly.</p>
+          <p class="lang-es" style="margin-top:16px;max-width:40rem">Colaboración freelance en remoto. Disponibilidad, alcance y condiciones se acuerdan en cada proyecto, a precio cerrado o por horas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Nuvyron Automation · Gabriel Navarro · Alcobendas, Madrid</p>
+      <p class="lang-en">The real-estate demo uses fictional data. Listing photographs in that demo are from Wikimedia Commons (CC BY / CC BY-SA). Concept mockups for El Gallino Estilo and Tahona de Teruel are sample previews, not official sites and not commissioned client work.</p>
+      <p class="lang-es">La demostración inmobiliaria usa datos ficticios. Las fotografías de los inmuebles en esa demo proceden de Wikimedia Commons (CC BY / CC BY-SA). Las maquetas de El Gallino Estilo y Tahona de Teruel son vistas previas de muestra: no son sitios oficiales ni encargos de clientes.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" aria-label="Close">&times;</button>
+    <img alt="">
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll(".lang-toggle button");
+      function setLang(lang) {
+        if (lang !== "es" && lang !== "en") lang = "en";
+        root.lang = lang;
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+        });
+        try { localStorage.setItem("nuvyron-portfolio-lang", lang); } catch (e) {}
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+      });
+      var saved = null;
+      try { saved = localStorage.getItem("nuvyron-portfolio-lang"); } catch (e) {}
+      setLang(saved || "en");
+
+      var box = document.getElementById("lightbox");
+      var boxImg = box.querySelector("img");
+      var closeBtn = box.querySelector("button");
+      function openBox(src, alt) {
+        boxImg.src = src;
+        boxImg.alt = alt || "";
+        box.hidden = false;
+        box.classList.add("is-open");
+        closeBtn.focus();
+      }
+      function closeBox() {
+        box.classList.remove("is-open");
+        box.hidden = true;
+        boxImg.src = "";
+      }
+      document.querySelectorAll(".shot").forEach(function (fig) {
+        fig.addEventListener("click", function () {
+          var img = fig.querySelector("img");
+          openBox(fig.getAttribute("data-full") || img.src, img.alt);
+        });
+        fig.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            fig.click();
+          }
+        });
+        fig.setAttribute("tabindex", "0");
+        fig.setAttribute("role", "button");
+      });
+      closeBtn.addEventListener("click", closeBox);
+      box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBox(); });
+    })();
+  </script>
+</body>
+</html>
